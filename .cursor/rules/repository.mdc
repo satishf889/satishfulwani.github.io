@@ -11,11 +11,11 @@ Static personal portfolio. No build step. PRs run **Validate site** (`.github/wo
 
 | File | Role |
 |------|------|
-| `index.html` | Single-page marketing site (hero → work → projects → experience → about → credentials → contact) |
+| `index.html` | Single-page site (hero → about → work → experience → education → projects → skills → credentials → contact) |
 | `projects.html` | Case studies; work anchors first, then personal projects |
 | `resume.html` | Printable resume; `@media print` rules must stay intact |
 
-Shared: `custom.css`, `script.js`, `assets/` (images, `Satish_Fulwani_Resume.pdf`).
+Shared: `site.css`, `script.js`, `custom.css` (resume only), `assets/` (images, `Satish_Fulwani_Resume.pdf`).
 
 ## Resume PDF
 
@@ -33,4 +33,4 @@ Formspree: `https://formspree.io/f/xkodgald` on `index.html` (AJAX in `script.js
 - **LinkedIn:** https://www.linkedin.com/in/satish-fulwani-a831a9150
 - **GitHub:** https://github.com/satishf889
 
-Keep primary nav markup identical across all three HTML pages (Work, Experience, About, Contact + Resume button + theme toggle).
+Keep primary nav markup identical across all three HTML pages (About, Work, Experience, Education, Projects, Skills, Resume, Contact + theme toggle and phone menu).

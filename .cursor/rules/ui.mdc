@@ -8,24 +8,24 @@ alwaysApply: false
 
 ## Design system
 
-- Colors and surfaces: CSS variables in `custom.css` (`--accent-primary`, `--accent-secondary`, `--card-bg`, etc.). Dark default; light via `html[data-theme="light"]`.
-- Typography: Plus Jakarta Sans for headings, Inter for body (already wired in `custom.css`).
-- Buttons: `btn-premium`, `btn-premium-outline`. Cards: `glass-card`, `project-card`, `cert-card`.
-- Avoid new inline `style=` for colors; use utilities or new classes in `custom.css`.
+- `site.css` styles `index.html` and `projects.html` (no Bootstrap). `resume.html` loads it for screen only.
+- Colors: variables at the top of `site.css` (`--sea`, `--sand`, `--foam`, `--coral`). Light default; dark via `html[data-theme="dark"]`.
+- Typography: Sofia Sans Extra Condensed for headings (`title`, `display`), Sofia Sans for body.
+- Avoid inline `style=` for colors; add to `site.css`.
 
 ## Layout
 
-- Section spacing: `py-section`; alternate with `bg-light` where the plan uses banding.
-- Section titles: `section-title` / `section-title-center`.
-- Scroll offset: sections use `scroll-margin-top` (~85px) for fixed nav.
+- One breakpoint at 900px. `details.fold` sections fold below it and stay open above it (`script.js`).
+- Sections use `section` or `panel`, with a `wrap` inside.
 
 ## Links and motion
 
 - External links: `target="_blank"` and `rel="noopener noreferrer"`.
-- Respect `prefers-reduced-motion` (no hero canvas animation, no reveal transforms when set).
+- Respect `prefers-reduced-motion`.
 - Visible `:focus-visible` on interactive controls (nav, buttons, form fields).
 
 ## Resume page
 
 - Do not edit `@media print` blocks in `resume.html` when changing marketing pages.
-- Nav **Resume** on all pages links to `resume.html`. Home hero CTA = **View Resume** → `resume.html`. Stored PDF download lives on the resume page action bar (`assets/Satish_Fulwani_Resume.pdf`); print/save PDF uses browser print on `resume.html`.
+- `custom.css` and Bootstrap are used only by `resume.html`; they also drive the generated PDF.
+- Nav **Resume** on all pages links to `resume.html`. Stored PDF download lives on the resume page action bar (`assets/Satish_Fulwani_Resume.pdf`); print/save PDF uses browser print on `resume.html`.
