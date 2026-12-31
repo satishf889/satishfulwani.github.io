@@ -301,6 +301,11 @@ html:not([data-theme='dark']) .icon-sun {
   white-space: nowrap;
 }
 
+/* Phones and tablets only; larger screens show the title beside the photo */
+.hero-role {
+  display: none;
+}
+
 /* About and the route between cities */
 .about-text {
   gap: 18px 88px;
@@ -824,7 +829,7 @@ html:not([data-theme='dark']) .icon-sun {
 
   .hero {
     --hero: clamp(500px, 100svh, min(186vw, 860px));
-    --fade: min(calc(52.5vw + 94px), 430px);
+    --fade: min(calc(52.5vw + 132px), 468px);
   }
 
   .hero-photo {
@@ -837,13 +842,23 @@ html:not([data-theme='dark']) .icon-sun {
   }
 
   .name {
-    inset: auto var(--gutter) 24px;
+    inset: auto var(--gutter) 62px;
     font-size: min(32.8vw, 210px);
     text-align: left;
   }
 
   .name span {
     display: block;
+  }
+
+  .hero-role {
+    display: block;
+    position: absolute;
+    inset: auto var(--gutter) 20px;
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--sand);
   }
 
   .section {
