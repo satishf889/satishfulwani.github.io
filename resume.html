@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 
 <head>
   <meta charset="utf-8">
@@ -21,7 +21,9 @@
   <meta name="twitter:title" content="Resume - Satish Fulwani">
   <meta name="twitter:description" content="Printable professional resume of Satish Fulwani, Staff Data Engineer.">
   <meta name="twitter:image" content="https://satishfulwani.in/assets/og-share.png">
-  <link rel="icon" type="image/png" href="assets/favicon_v3.png">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" href="assets/favicon.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
   <!-- Bootstrap CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -145,6 +147,7 @@
     /* Print media overrides */
     @page {
       size: letter;
+      /* Wider margins let browsers print a date and page title here */
       margin: 0.25in 0.25in 0.2in 0.25in;
     }
 
@@ -169,7 +172,7 @@
 
       .resume-container {
         margin: 0 !important;
-        padding: 0 !important;
+        padding: 0.1in 0.15in 0 !important;
         border: none !important;
         box-shadow: none !important;
         background: transparent !important;
@@ -234,7 +237,7 @@
       .resume-item-title {
         font-size: 9.5px !important;
         font-weight: 700 !important;
-        color: #1a365d !important;
+        color: #0b2e42 !important;
       }
 
       .resume-item-subtitle {
@@ -283,7 +286,11 @@
         font-size: 8.5px !important;
         margin-top: 1px !important;
         margin-bottom: 0px !important;
-        padding-left: 10px !important;
+        padding-left: 14px !important;
+      }
+
+      p.small {
+        margin-bottom: 2px !important;
       }
 
       ul.small li {
@@ -341,40 +348,39 @@
       }
     }
   </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800&amp;family=Sofia+Sans:wght@400;600;700&amp;display=swap">
+  <link rel="stylesheet" href="site.css" media="screen">
+  <script>
+    try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch { /* storage blocked */ }
+  </script>
 </head>
 
-<body>
+<body class="resume-page">
 
-  <!-- Navbar -->
-  <nav id="navbar" class="navbar navbar-expand-lg navbar-glass fixed-top">
-    <div class="container">
-      <a class="navbar-brand" href="index.html">Satish Fulwani</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
-        aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navMenu">
-        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
-          <li class="nav-item"><a class="nav-link" href="index.html#hero">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="index.html#work">Work</a></li>
-          <li class="nav-item"><a class="nav-link" href="index.html#experience">Experience</a></li>
-          <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
-          <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
-            <a class="btn btn-premium" href="assets/Satish_Fulwani_Resume.pdf" download="Satish_Fulwani_Resume.pdf" aria-label="Download resume PDF">
-              <i class="bi bi-download" aria-hidden="true"></i> Resume
-            </a>
-          </li>
-          <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
-            <button id="themeToggle" class="theme-toggle-btn" aria-label="Toggle theme">
-              <i class="bi bi-sun"></i>
-            </button>
-          </li>
-        </ul>
+  <header id="navbar" class="nav nav-solid">
+    <div class="wrap">
+      <a class="logo" href="index.html" aria-label="Satish Fulwani, homepage">SF</a>
+      <nav id="navMenu" class="nav-links" aria-label="Main">
+        <a href="index.html#about">About</a>
+        <a href="index.html#work">Work</a>
+        <a href="index.html#experience">Experience</a>
+        <a href="index.html#education">Education</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#skills">Skills</a>
+        <a href="resume.html" aria-current="page">Resume</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="themeToggle" class="nav-button" type="button" aria-label="Switch to dark mode">
+          <svg class="icon-moon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
+          <svg class="icon-sun" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+        </button>
+        <button id="menuToggle" class="nav-button menu-button" type="button" aria-expanded="false" aria-controls="navMenu">Menu</button>
       </div>
     </div>
-  </nav>
-
-  <div style="height: 80px;" class="action-bar-spacer"></div>
+  </header>
 
   <!-- Action Bar -->
   <div class="action-bar px-3">
@@ -408,13 +414,18 @@
         <!-- Name & Titles (Middle) -->
         <div class="col-md-5 text-center text-md-start mt-3 mt-md-0">
           <h1 class="display-6 fw-bold mb-1 header-name" style="color: var(--accent-primary);">SATISH FULWANI</h1>
-          <h6 class="text-secondary fw-semibold mb-2">Senior Data Engineer | Snowflake, Kafka, Azure &amp; AWS | 3x AWS Certified</h6>
+          <h6 class="text-secondary fw-semibold mb-2">Staff Data Engineer | Snowflake, Kafka, Azure &amp; AWS | 3x AWS Certified</h6>
           <p class="text-muted small mb-0">Pune, India · MTech Data Science &amp; Engineering, BITS Pilani</p>
+          <p class="resume-links no-print mb-0">
+            <a class="link" href="https://www.linkedin.com/in/satish-fulwani-a831a9150" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="link" href="https://github.com/satishf889" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="link" href="index.html#contact">Send a message</a>
+          </p>
         </div>
         <!-- Profile Picture (Right) -->
         <div class="col-md-3 text-center text-md-end mt-3 mt-md-0 no-print">
-          <img src="assets/profile-1.png" class="rounded-circle shadow-sm border border-secondary-subtle"
-            alt="Satish Fulwani" width="90" height="90" style="object-fit: cover;">
+          <img src="assets/profile.jpg" class="rounded-circle shadow-sm border border-secondary-subtle"
+            alt="Satish Fulwani" width="150" height="150" style="object-fit: cover;">
         </div>
       </div>
     </div>
@@ -428,7 +439,7 @@
           <h3 class="resume-section-title">Summary</h3>
           <p class="text-secondary mb-2 resume-copy">
             <strong>Staff Data Engineer</strong> with <strong>8+ years</strong> building reliable, cloud-native data
-            platforms. Seeking <strong>Senior Data Engineer</strong> roles at large investment firms. Strengths include
+            platforms. Strengths include
             <strong>Snowflake</strong> warehousing, <strong>realtime pipelines</strong> (Kafka, Lambda), batch ETL/ELT on
             <strong>Azure Data Factory</strong> and <strong>Databricks</strong>, and production <strong>GenAI/RAG</strong>
             on <strong>Snowflake Cortex AI</strong> and <strong>LangChain</strong>.
@@ -445,8 +456,25 @@
             reliability.
           </p>
           <p class="text-secondary mb-0 resume-copy">
-            Rapidly adapts to new stacks, tooling, and domains - learn, unlearn, and relearn is a working principle.
+            Rapidly adapts to new stacks, tooling, and domains: learn, unlearn, and relearn is a working principle.
           </p>
+        </div>
+
+        <!-- Education -->
+        <div class="mb-4">
+          <h3 class="resume-section-title">Education</h3>
+
+          <div class="mb-3">
+            <div class="resume-item-title">BITS Pilani</div>
+            <div class="small text-secondary"><strong>MTech, Data Science &amp; Engineering</strong><br><span
+                class="resume-date">Apr'21 - Apr'23</span> | Pilani, RJ | CGPI 7.18/10</div>
+          </div>
+
+          <div class="mb-0">
+            <div class="resume-item-title">Mumbai University</div>
+            <div class="small text-secondary"><strong>BE, Computer Science</strong><br><span
+                class="resume-date">Jun'14 - Jun'18</span> | VESIT, Mumbai, MH | CGPI 7.19/10</div>
+          </div>
         </div>
 
         <!-- Skills -->
@@ -472,10 +500,10 @@
         <div class="mb-4">
           <h3 class="resume-section-title">Awards &amp; Recognition</h3>
           <ul class="small text-secondary ps-3 mb-0">
-            <li class="mb-1"><strong>Brightest Mind</strong> - Nagarro's company-wide engineering excellence award.</li>
-            <li class="mb-1">2nd place, Accenture AI Hackathon (<span class="resume-date">Aug 2019</span>) - AI solution
+            <li class="mb-1"><strong>Brightest Mind:</strong> Nagarro's company-wide engineering excellence award.</li>
+            <li class="mb-1"><strong>2nd place, Accenture AI Hackathon</strong> (<span class="resume-date">Aug 2019</span>): AI solution
               pitched and demoed to senior leadership.</li>
-            <li class="mb-1"><strong>APEX Award</strong> x2 - Accenture's highest performance award, for Delivery and for
+            <li class="mb-1"><strong>APEX Award, twice:</strong> Accenture's highest performance award, for Delivery and for
               Margin.</li>
             <li class="mb-1">Built HR mail automation system in Python, adopted company-wide by the HR team.</li>
           </ul>
@@ -495,25 +523,6 @@
             <li class="mb-1">Machine Learning Foundation Nanodegree | Udacity | <span class="resume-date">Apr'18</span>
             </li>
           </ul>
-        </div>
-
-        <!-- Education -->
-        <div class="mb-4">
-          <h3 class="resume-section-title">Education</h3>
-
-          <div class="mb-3">
-            <div class="fw-bold small text-primary">BITS PILANI</div>
-            <div class="small text-secondary">MTECH DATA SCIENCE &amp; ENGINEERING | <span
-                class="resume-date">APR'21-APR'23</span> | PILANI, RJ</div>
-            <div class="small text-muted">CGPI - 7.18/10</div>
-          </div>
-
-          <div class="mb-0">
-            <div class="fw-bold small text-primary">MUMBAI UNIVERSITY</div>
-            <div class="small text-secondary">B.E. COMPUTER SCIENCE | <span class="resume-date">JUN'14-JUN'18</span> |
-              VESIT, MUMBAI, MH</div>
-            <div class="small text-muted">CGPI - 7.19/10</div>
-          </div>
         </div>
 
       </div>
@@ -554,7 +563,7 @@
                   curating near-real-time datasets in <strong>Snowflake</strong> for analytics and downstream BI
                   dashboards.</li>
                 <li>Designed and published reusable <strong>agent skills and automations</strong> covering code review,
-                  documentation, and operational runbooks - measurably reducing team delivery cycle time.</li>
+                  documentation, and operational runbooks, measurably reducing team delivery cycle time.</li>
                 <li>Mentored engineers on GenAI patterns and RAG design; established team-wide best practices for
                   agent tooling and observability.</li>
               </ul>
@@ -651,9 +660,7 @@
           <h3 class="resume-section-title">Selected Projects</h3>
 
           <div class="resume-item">
-            <span class="resume-item-title">Personal Projects</span>
-
-            <div class="mt-2">
+            <div>
               <span class="resume-item-title">AI Travel Planning Assistant</span><br>
               <span class="resume-item-subtitle">LangChain · Azure OpenAI · ChromaDB · Streamlit · Docker</span>
               <ul class="small text-secondary ps-3 mt-1 mb-0">
@@ -689,12 +696,9 @@
 
   </div>
 
-  <button id="scrollTop" class="scroll-top-btn" type="button" aria-label="Scroll to top">
-    <i class="bi bi-arrow-up"></i>
-  </button>
-
-  <!-- Bootstrap JS Bundle -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <a id="toTop" class="to-top no-print" href="#top" aria-label="Back to top">
+    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 21V4M4.5 11.5 12 4l7.5 7.5"/></svg>
+  </a>
 
   <!-- Custom JS Interaction Script -->
   <script src="script.js"></script>
@@ -706,8 +710,7 @@
       const lines = [
         { icon: 'bi-globe', text: [96, 102, 112, 122, 116, 108, 117, 114, 104, 100, 102, 106, 122, 41, 109, 125], href: [123, 115, 112, 99, 116, 62, 60, 40, 119, 114, 115, 109, 96, 111, 98, 102, 107, 115, 114, 105, 109, 61, 110, 106, 60] },
         { icon: 'bi-github', text: [116, 110, 112, 123, 114, 102, 61, 100, 107, 126, 40, 119, 114, 115, 109, 96, 111, 98, 43, 63, 61], href: [123, 115, 112, 99, 116, 62, 60, 40, 99, 122, 115, 108, 102, 101, 42, 112, 104, 105, 60, 116, 101, 103, 110, 119, 123, 97, 60, 43, 62] },
-        { icon: 'bi-envelope-fill', text: [96, 102, 112, 122, 116, 108, 61, 97, 113, 127, 112, 101, 125, 110, 50, 32, 71, 99, 126, 102, 109, 127, 41, 103, 124, 106], href: [126, 102, 109, 127, 115, 107, 41, 116, 101, 103, 110, 119, 123, 41, 98, 102, 107, 115, 114, 105, 109, 37, 52, 68, 116, 106, 101, 122, 107, 42, 112, 104, 105] },
-        { icon: 'bi-telephone-fill', text: [56, 62, 53, 62, 62, 53, 39, 50, 53, 36, 50, 53, 34, 54] }
+        { icon: 'bi-envelope-fill', text: [96, 102, 112, 122, 116, 108, 61, 97, 113, 127, 112, 101, 125, 110, 50, 32, 71, 99, 126, 102, 109, 127, 41, 103, 124, 106], href: [126, 102, 109, 127, 115, 107, 41, 116, 101, 103, 110, 119, 123, 41, 98, 102, 107, 115, 114, 105, 109, 37, 52, 68, 116, 106, 101, 122, 107, 42, 112, 104, 105] }
       ];
 
       function decode(data) {

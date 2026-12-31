@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 
 <head>
   <meta charset="utf-8">
@@ -25,227 +25,290 @@
   <meta name="twitter:description"
     content="Deep dives into production data engineering work and personal projects by Satish Fulwani.">
   <meta name="twitter:image" content="https://satishfulwani.in/assets/og-share.png">
-  <link rel="icon" type="image/png" href="assets/favicon_v3.png">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" href="assets/favicon.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="custom.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800&amp;family=Sofia+Sans:wght@400;600;700&amp;display=swap">
+  <link rel="stylesheet" href="site.css">
+  <script>
+    try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch { /* storage blocked */ }
+  </script>
 </head>
 
 <body>
 
-  <nav id="navbar" class="navbar navbar-expand-lg navbar-glass fixed-top">
-    <div class="container">
-      <a class="navbar-brand" href="index.html">Satish Fulwani</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navMenu">
-        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
-          <li class="nav-item"><a class="nav-link" href="index.html#hero">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="index.html#work">Work</a></li>
-          <li class="nav-item"><a class="nav-link" href="index.html#experience">Experience</a></li>
-          <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
-          <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
-            <a class="btn btn-premium" href="assets/Satish_Fulwani_Resume.pdf" download="Satish_Fulwani_Resume.pdf" aria-label="Download resume PDF">
-              <i class="bi bi-download" aria-hidden="true"></i> Resume
-            </a>
-          </li>
-          <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
-            <button id="themeToggle" class="theme-toggle-btn" aria-label="Toggle theme">
-              <i class="bi bi-sun"></i>
-            </button>
-          </li>
-        </ul>
+  <header id="navbar" class="nav nav-solid">
+    <div class="wrap">
+      <a class="logo" href="index.html" aria-label="Satish Fulwani, homepage">SF</a>
+      <nav id="navMenu" class="nav-links" aria-label="Main">
+        <a href="index.html#about">About</a>
+        <a href="index.html#work">Work</a>
+        <a href="index.html#experience">Experience</a>
+        <a href="index.html#education">Education</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#skills">Skills</a>
+        <a href="resume.html">Resume</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="themeToggle" class="nav-button" type="button" aria-label="Switch to dark mode">
+          <svg class="icon-moon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
+          <svg class="icon-sun" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+        </button>
+        <button id="menuToggle" class="nav-button menu-button" type="button" aria-expanded="false" aria-controls="navMenu">Menu</button>
       </div>
-    </div>
-  </nav>
-
-  <header class="blog-header reveal">
-    <div class="container text-center">
-      <div class="badge badge-open mb-3 px-3 py-2 fs-7 fw-semibold rounded-pill">Case studies</div>
-      <h1 class="display-4 fw-bold mb-3">Work &amp; Projects</h1>
-      <p class="lead text-secondary max-w-xl mx-auto">
-        Production platform work first, then personal builds and research.
-      </p>
     </div>
   </header>
 
-  <section class="py-section">
-    <div class="container">
-      <div class="row justify-content-center">
-        <div class="col-lg-8">
-
-          <p class="text-uppercase text-muted small fw-semibold letter-spacing-wide mb-4">Professional work</p>
-
-          <article id="work-nagarro-consulting" class="blog-post glass-card p-4 p-md-5">
-            <h2 class="blog-title">Consulting data platform</h2>
-            <div class="blog-meta"><i class="bi bi-building me-1"></i> Nagarro · Consulting · AWS, Terraform, LangChain, Kafka, Snowflake</div>
-            <div class="blog-content">
-              <p>Delivered a consulting engagement spanning Terraform-managed AWS infrastructure, a production LangChain RAG bot, realtime Kafka streaming into Snowflake, and agent skills that automate engineering tasks.</p>
-              <h4>Highlights</h4>
-              <ul>
-                <li>Provisioned and maintained AWS workloads with <strong>Terraform</strong> (Lambda, S3, API Gateway).</li>
-                <li>Deployed a <strong>RAG chatbot</strong> on <strong>Snowflake Cortex AI</strong> with <strong>LangChain</strong> parsing into <strong>Snowflake vector tables</strong>.</li>
-                <li>Built <strong>Kafka</strong> event flows with <strong>Lambda</strong> processing into <strong>Snowflake</strong> for realtime analytics.</li>
-                <li>Created <strong>agent skills and automations</strong> to speed up delivery, reviews, and ops.</li>
-              </ul>
-              <a href="index.html#work" class="btn btn-sm btn-premium-outline"><i class="bi bi-arrow-left"></i> Back to portfolio</a>
-            </div>
-          </article>
-
-          <article id="work-nagarro" class="blog-post glass-card p-4 p-md-5 mt-5">
-            <h2 class="blog-title">Azure &amp; Databricks modernization</h2>
-            <div class="blog-meta"><i class="bi bi-building me-1"></i> Nagarro · Insurance · Azure Data Factory, Databricks, PySpark</div>
-            <div class="blog-content">
-              <p>Led modernization of legacy on-premises pipelines onto Azure for a major insurance program: ADF orchestration, Databricks ETL, and reliable batch ETL/ELT at scale.</p>
-              <h4>Highlights</h4>
-              <ul>
-                <li>Migrated <strong>1+ TB</strong> to Azure SQL and Snowflake with <strong>zero downtime</strong>; led a team of <strong>3</strong>.</li>
-                <li>Implemented <strong>Azure Data Factory</strong> orchestration and <strong>Databricks</strong> / <strong>PySpark</strong> transformation pipelines.</li>
-                <li>Enforced <strong>data governance</strong>, quality SLAs, and observability on production Azure workloads.</li>
-              </ul>
-              <a href="index.html#work" class="btn btn-sm btn-premium-outline"><i class="bi bi-arrow-left"></i> Back to portfolio</a>
-            </div>
-          </article>
-
-          <article id="work-accenture" class="blog-post glass-card p-4 p-md-5 mt-5">
-            <h2 class="blog-title">Serverless media migration</h2>
-            <div class="blog-meta"><i class="bi bi-building me-1"></i> Accenture · Media &amp; Entertainment · Lambda, SQS, DynamoDB, S3</div>
-            <div class="blog-content">
-              <p>Designed an economical AWS migration architecture for ingesting and processing on-prem media at scale using serverless, fault-tolerant workflows.</p>
-              <h4>Highlights</h4>
-              <ul>
-                <li>Event-driven pipelines with <strong>Lambda</strong>, <strong>SQS</strong>, and DynamoDB.</li>
-                <li>Automated framework to transfer <strong>1.5 million</strong> media assets safely.</li>
-                <li>Compression/upload utility for 60GB packages into the DAM system.</li>
-                <li>Kept migration overhead near <strong>$100</strong> by maximizing serverless and minimizing EC2.</li>
-              </ul>
-              <a href="index.html#work" class="btn btn-sm btn-premium-outline"><i class="bi bi-arrow-left"></i> Back to portfolio</a>
-            </div>
-          </article>
-
-          <article id="work-deloitte" class="blog-post glass-card p-4 p-md-5 mt-5">
-            <h2 class="blog-title">AWS data lake &amp; reporting</h2>
-            <div class="blog-meta"><i class="bi bi-building me-1"></i> Deloitte · Nutrition · Glue, Athena, S3, SageMaker</div>
-            <div class="blog-content">
-              <p>Delivered big-data solutions tied to business needs: data quality fixes, optimized processing, and reliable lakehouse patterns on AWS.</p>
-              <h4>Highlights</h4>
-              <ul>
-                <li>ETL on the data lake with <strong>Glue</strong>, crawlers, and <strong>Athena</strong>.</li>
-                <li>Hadoop sandboxes with Glue Dev Endpoints and SageMaker notebooks.</li>
-                <li>Pipelines routing data into multiple ML models.</li>
-                <li><strong>Near real-time</strong> reporting for executive decision-making.</li>
-              </ul>
-              <a href="index.html#work" class="btn btn-sm btn-premium-outline"><i class="bi bi-arrow-left"></i> Back to portfolio</a>
-            </div>
-          </article>
-
-          <p class="text-uppercase text-muted small fw-semibold letter-spacing-wide mt-5 mb-4">Personal projects</p>
-
-          <article id="project-travel-assistant" class="blog-post glass-card p-4 p-md-5">
-            <h2 class="blog-title">AI Travel Planning Assistant</h2>
-            <div class="blog-meta"><i class="bi bi-tags-fill me-1"></i> Python · LangChain · Azure OpenAI · ChromaDB · Streamlit · Docker</div>
-            <div class="blog-content">
-              <p>Context-aware AI assistant for trip planning (Singapore focus), combining a document knowledge base with real-time data via MCP tools.</p>
-              <h4>Highlights</h4>
-              <ul>
-                <li><strong>TravelAgent</strong> orchestrator with intent classification, multi-turn context, and dual paths: <strong>RAG</strong> (ChromaDB) and <strong>MCP</strong> (weather, currency).</li>
-                <li><strong>Streamlit</strong> UI; responses attribute knowledge-base facts, live MCP data, and LLM synthesis.</li>
-                <li><strong>Azure OpenAI</strong> LLM, local HuggingFace embeddings, <strong>Docker Compose</strong> deployment; pytest test suite.</li>
-              </ul>
-              <a href="https://github.com/satishf889/AI-TRAVEL-PLANNING-ASSISTANT" class="btn btn-sm btn-premium me-2" target="_blank" rel="noopener noreferrer">
-                <i class="bi bi-github"></i> View Source Code
-              </a>
-              <a href="index.html#projects" class="btn btn-sm btn-premium-outline"><i class="bi bi-arrow-left"></i> Back to portfolio</a>
-            </div>
-          </article>
-
-          <article id="project-1" class="blog-post glass-card p-4 p-md-5 mt-5">
-            <h2 class="blog-title">Football Match Data Scraper &amp; ETL</h2>
-            <div class="blog-meta"><i class="bi bi-tags-fill me-1"></i> Python · Beautiful Soup · Pandas · Web Scraping</div>
-            <div class="blog-content">
-              <p>Automated web scraping and transformation pipeline to retrieve football match statistics and export clean CSV for analysis.</p>
-              <h4>Architecture</h4>
-              <ul>
-                <li><strong>Extraction:</strong> Beautiful Soup scraper for dynamic match pages.</li>
-                <li><strong>Transform:</strong> Pandas normalization of team and player metrics.</li>
-                <li><strong>Load:</strong> Standardized CSV for downstream tools.</li>
-              </ul>
-              <a href="https://github.com/satishf889/football-match-data-processing.git" class="btn btn-sm btn-premium" target="_blank" rel="noopener noreferrer">
-                <i class="bi bi-github"></i> View Source Code
-              </a>
-            </div>
-          </article>
-
-          <article id="project-2" class="blog-post glass-card p-4 p-md-5 mt-5">
-            <h2 class="blog-title">COVID-19 India Data Analysis</h2>
-            <div class="blog-meta"><i class="bi bi-tags-fill me-1"></i> Python · Pandas · API Integration · Matplotlib</div>
-            <div class="blog-content">
-              <p>End-to-end flow from a public REST API to processed time series and an animated racing bar chart.</p>
-              <h4>Pipeline</h4>
-              <ul>
-                <li>Reliable JSON ingestion from a live API.</li>
-                <li>Pandas processing with rolling averages and anomaly handling.</li>
-                <li>Matplotlib animation for the final visualization.</li>
-              </ul>
-              <a href="https://github.com/satishf889/COVID19-india-analysis.git" class="btn btn-sm btn-premium" target="_blank" rel="noopener noreferrer">
-                <i class="bi bi-github"></i> View Source Code
-              </a>
-            </div>
-          </article>
-
-          <article id="project-event-platform" class="blog-post glass-card p-4 p-md-5 mt-5">
-            <h2 class="blog-title">Event management platform</h2>
-            <div class="blog-meta"><i class="bi bi-tags-fill me-1"></i> Personal · AI chat · Attendance · Networking</div>
-            <div class="blog-content">
-              <p>Built a scalable event management system where attendees use AI chatbots, create connections with other participants, mark attendance, and network during events.</p>
-              <h4>Highlights</h4>
-              <ul>
-                <li><strong>AI chatbots</strong> for attendee support and event information.</li>
-                <li>User <strong>connections</strong> and networking features across events.</li>
-                <li><strong>Attendance</strong> tracking integrated into the event flow.</li>
-                <li>Architecture designed for growth, built with <strong>AI-assisted development</strong> for rapid iteration.</li>
-              </ul>
-              <a href="index.html#projects" class="btn btn-sm btn-premium-outline"><i class="bi bi-arrow-left"></i> Back to portfolio</a>
-            </div>
-          </article>
-
-          <article id="project-4" class="blog-post glass-card p-4 p-md-5 mt-5">
-            <h2 class="blog-title">Fruit Classifier | Transfer Learning</h2>
-            <div class="blog-meta"><i class="bi bi-tags-fill me-1"></i> Python · Keras · AWS · Deep Learning</div>
-            <div class="blog-content">
-              <p>MTech thesis project using pre-trained CNN architectures on AWS for image classification.</p>
-              <h4>Approach</h4>
-              <ul>
-                <li>Transfer learning with Keras (ResNet/VGG-style backbones).</li>
-                <li>Preprocessing and training on AWS GPU compute.</li>
-                <li>Fine-tuned classification head and hyperparameters.</li>
-              </ul>
-              <a href="https://github.com/satishf889/fruit_classifier_using_transfer_learning.git" class="btn btn-sm btn-premium" target="_blank" rel="noopener noreferrer">
-                <i class="bi bi-github"></i> View Source Code
-              </a>
-            </div>
-          </article>
-
+  <main>
+    <div class="wrap page-head">
+      <p><a class="link" href="index.html">Back to the homepage</a></p>
+      <h1 class="title">Case studies</h1>
+      <nav class="columns study-index" aria-label="Case studies">
+        <div>
+          <h2><a href="#professional">Professional work</a></h2>
+          <ul>
+            <li><a class="link" href="#work-nagarro">Azure migration with zero downtime</a></li>
+            <li><a class="link" href="#work-nagarro-consulting">Generative AI and realtime data on AWS</a></li>
+            <li><a class="link" href="#work-accenture">1.5 million media files moved to AWS</a></li>
+            <li><a class="link" href="#work-deloitte">A data lake for a global nutrition brand</a></li>
+          </ul>
         </div>
-      </div>
+        <div>
+          <h2><a href="#personal">Personal projects</a></h2>
+          <ul>
+            <li><a class="link" href="#project-travel-assistant">AI Travel Planning Assistant</a></li>
+            <li><a class="link" href="#project-event-platform">Event Management Platform</a></li>
+            <li><a class="link" href="#project-4">Fruit Classifier</a></li>
+            <li><a class="link" href="#project-1">Football Match Data Pipeline</a></li>
+            <li><a class="link" href="#project-2">COVID-19 India Analysis</a></li>
+          </ul>
+        </div>
+      </nav>
     </div>
-  </section>
 
-  <footer class="py-4 border-top border-secondary-subtle">
-    <div class="container text-center">
-      <p class="small text-muted mb-0">
-        &copy; <span id="year">2026</span> Satish Fulwani. All Rights Reserved.
-      </p>
+    <section id="professional" class="study-group">
+      <div class="wrap">
+        <h2 class="title">Professional work</h2>
+        <article id="work-nagarro" class="study">
+          <div>
+            <h3 class="display">Azure migration with zero downtime</h3>
+            <p class="study-meta"><strong>Associate Staff Data Engineer</strong><br>Nagarro, Pune<br>Insurance client</p>
+            <p class="study-meta muted">Azure Data Factory, Databricks, PySpark, Azure SQL, Snowflake</p>
+          </div>
+          <div>
+            <ol class="route">
+              <li>Legacy on-prem</li>
+              <li>Azure Data Factory</li>
+              <li>Databricks</li>
+              <li>Azure SQL</li>
+            </ol>
+            <h4>Background</h4>
+            <p>Asia’s largest insurance company ran its data on legacy on-premises systems. The program moved that data to Azure, in a regulated setting with audit and compliance requirements, and I led the team of three that delivered it.</p>
+            <h4>What I did</h4>
+            <ul class="bullets">
+              <li>Planned and coordinated each cutover with business and operations teams.</li>
+              <li>Designed Azure Data Factory orchestration and Databricks / PySpark ETL for large, regulated datasets, delivered to production SLAs.</li>
+              <li>Introduced data quality checks, observability and lineage tracking across 20+ pipelines to meet compliance and audit requirements.</li>
+              <li>Worked with solution architects to define versioned data contracts from complex insurance requirements.</li>
+              <li>Enforced governance and access controls across Azure and Snowflake, and reduced incident response time through alerting and runbook automation.</li>
+            </ul>
+            <h4>Result</h4>
+            <p>More than 1 TB of legacy data moved to Azure SQL and Snowflake with zero downtime. Executives got faster analytics, and the team responded to pipeline incidents faster.</p>
+            <p class="study-links"><a class="link" href="index.html#work-nagarro">See it on the homepage</a></p>
+          </div>
+        </article>
+        <article id="work-nagarro-consulting" class="study">
+          <div>
+            <h3 class="display">Generative AI and realtime data on AWS</h3>
+            <p class="study-meta"><strong>Staff Data Engineer</strong><br>Nagarro, Pune, 2023 to now<br>Consulting client</p>
+            <p class="study-meta muted">AWS, Terraform, LangChain, Kafka, Lambda, Snowflake Cortex AI, S3, API Gateway, Python</p>
+          </div>
+          <div>
+            <ol class="route">
+              <li>Source</li>
+              <li>Kafka</li>
+              <li>Lambda</li>
+              <li>Snowflake</li>
+              <li>LangChain</li>
+            </ol>
+            <h4>Background</h4>
+            <p>The engagement with a large consultancy covers an AWS data platform, a chatbot that answers from business documents, and realtime streaming into Snowflake. I led the architecture and delivery.</p>
+            <h4>What I did</h4>
+            <ul class="bullets">
+              <li>Deployed the RAG chatbot on Snowflake Cortex AI, using LangChain to parse, chunk and embed business documents into native vector tables.</li>
+              <li>Built Kafka ingestion with Lambda consumers, delivering near real-time datasets for analytics and BI dashboards.</li>
+              <li>Provisioned secure, reproducible AWS infrastructure with Terraform: Lambda, S3, API Gateway and IAM policies.</li>
+              <li>Published reusable agent skills for code review, documentation and runbooks, reducing the team’s delivery time.</li>
+              <li>Mentored engineers on RAG design and set team standards for agent tooling and observability.</li>
+            </ul>
+            <h4>Result</h4>
+            <p>The chatbot runs in production, near real-time data feeds analytics and BI dashboards, and the shared agent skills shortened the team’s delivery cycle.</p>
+            <p class="study-links"><a class="link" href="index.html#work-nagarro-consulting">See it on the homepage</a></p>
+          </div>
+        </article>
+        <article id="work-accenture" class="study">
+          <div>
+            <h3 class="display">1.5 million media files moved to AWS</h3>
+            <p class="study-meta"><strong>Big Data Engineer</strong><br>Accenture, Bangalore, 2018 to 2021<br>Media client</p>
+            <p class="study-meta muted">AWS Lambda, SQS, DynamoDB, S3, EC2</p>
+          </div>
+          <div>
+            <ol class="route">
+              <li>Media assets</li>
+              <li>S3</li>
+              <li>SQS</li>
+              <li>Lambda</li>
+              <li>DynamoDB</li>
+            </ol>
+            <h4>Background</h4>
+            <p>A US media and entertainment company needed its on-premises media files moved to Amazon S3, without losing data and without high migration costs.</p>
+            <h4>What I did</h4>
+            <ul class="bullets">
+              <li>Architected event-driven ingestion with Lambda, SQS and DynamoDB.</li>
+              <li>Developed the automated framework that transferred 1.5 million media assets safely.</li>
+              <li>Created a utility to compress and upload 60 GB packages to the digital asset management system.</li>
+              <li>Kept costs low by going serverless and minimizing EC2.</li>
+            </ul>
+            <h4>Result</h4>
+            <p>1.5 million media assets moved safely, with about $100 in migration overhead.</p>
+            <p class="study-links"><a class="link" href="index.html#work-accenture">See it on the homepage</a></p>
+          </div>
+        </article>
+        <article id="work-deloitte" class="study">
+          <div>
+            <h3 class="display">A data lake for a global nutrition brand</h3>
+            <p class="study-meta"><strong>Data Engineer Consultant</strong><br>Deloitte, Mumbai, 2021 to 2023<br>Nutrition client</p>
+            <p class="study-meta muted">PySpark, Python, AWS Glue, Athena, S3, SageMaker, Hadoop, Microsoft Dynamics CRM</p>
+          </div>
+          <div>
+            <ol class="route">
+              <li>Raw data</li>
+              <li>S3</li>
+              <li>Glue</li>
+              <li>Athena</li>
+              <li>SageMaker</li>
+            </ol>
+            <h4>Background</h4>
+            <p>A global Dutch nutrition company needed better data quality and faster processing, on a platform that could follow its changing business needs.</p>
+            <h4>What I did</h4>
+            <ul class="bullets">
+              <li>Delivered ETL on the AWS data lake with Glue, crawlers and Athena.</li>
+              <li>Built pipelines that feed multiple machine learning models in production.</li>
+              <li>Delivered near real-time dashboards for executive decisions.</li>
+              <li>Set up Hadoop sandboxes with Glue Dev Endpoints, and SageMaker notebooks for ML work.</li>
+            </ul>
+            <h4>Result</h4>
+            <p>The data lake feeds multiple machine learning models in production and gives executives near real-time dashboards.</p>
+            <p class="study-links"><a class="link" href="index.html#work-deloitte">See it on the homepage</a></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="personal" class="study-group panel">
+      <div class="wrap">
+        <h2 class="title">Personal projects</h2>
+        <article id="project-travel-assistant" class="study">
+          <div>
+            <h3 class="display">AI Travel Planning Assistant</h3>
+            <p class="study-meta muted">LangChain, ChromaDB, Azure OpenAI, HuggingFace embeddings, Streamlit, Docker Compose, pytest</p>
+          </div>
+          <div>
+            <p>An AI assistant for planning trips to Singapore. It understands intent, keeps context across the conversation, and combines a document knowledge base with live weather and currency data through MCP tools. Every answer shows its sources.</p>
+            <h4>How it works</h4>
+            <ul class="bullets">
+              <li><strong>TravelAgent</strong> orchestrator with intent classification, multi-turn context, and dual paths: <strong>RAG</strong> (ChromaDB) and <strong>MCP</strong> (weather, currency).</li>
+              <li><strong>Streamlit</strong> UI; responses attribute knowledge-base facts, live MCP data, and LLM synthesis.</li>
+              <li><strong>Azure OpenAI</strong> LLM, local HuggingFace embeddings, <strong>Docker Compose</strong> deployment; pytest test suite.</li>
+            </ul>
+            <p class="study-links"><a class="link" href="https://github.com/satishf889/AI-TRAVEL-PLANNING-ASSISTANT" target="_blank" rel="noopener noreferrer">Code on GitHub</a> <a class="link" href="index.html#project-travel-assistant">See it on the homepage</a></p>
+          </div>
+        </article>
+        <article id="project-event-platform" class="study">
+          <div>
+            <h3 class="display">Event Management Platform</h3>
+            <p class="study-meta muted">Flutter, Azure Container Apps, Kubernetes, Web PubSub, PostgreSQL</p>
+          </div>
+          <div>
+            <p>An event app where attendees use an AI chatbot, connect with one another and mark attendance. Designed to scale, and built end to end with AI-assisted development.</p>
+            <h4>How it works</h4>
+            <ul class="bullets">
+              <li><strong>AI chatbots</strong> for attendee support and event information.</li>
+              <li>User <strong>connections</strong> and networking features across events.</li>
+              <li><strong>Attendance</strong> tracking integrated into the event flow.</li>
+              <li>Architecture designed for growth, built with <strong>AI-assisted development</strong> for rapid iteration.</li>
+            </ul>
+            <p class="study-links"><a class="link" href="index.html#project-event-platform">See it on the homepage</a></p>
+          </div>
+        </article>
+        <article id="project-4" class="study">
+          <div>
+            <h3 class="display">Fruit Classifier</h3>
+            <p class="study-meta muted">Keras, TensorFlow, AWS EC2</p>
+          </div>
+          <div>
+            <p>MTech thesis project. Image classification with transfer learning on ResNet and VGG-style networks, comparing accuracy and cost across architectures.</p>
+            <h4>How it works</h4>
+            <ul class="bullets">
+              <li>Transfer learning with Keras (ResNet/VGG-style backbones).</li>
+              <li>Preprocessing and training on AWS GPU compute.</li>
+              <li>Fine-tuned classification head and hyperparameters.</li>
+            </ul>
+            <p class="study-links"><a class="link" href="https://github.com/satishf889/fruit_classifier_using_transfer_learning" target="_blank" rel="noopener noreferrer">Code on GitHub</a> <a class="link" href="index.html#project-4">See it on the homepage</a></p>
+          </div>
+        </article>
+        <article id="project-1" class="study">
+          <div>
+            <h3 class="display">Football Match Data Pipeline</h3>
+            <p class="study-meta muted">Python, Beautiful Soup, Pandas</p>
+          </div>
+          <div>
+            <p>An automated pipeline that scrapes match statistics, standardizes team and player metrics, and exports clean CSV files for analysis.</p>
+            <h4>How it works</h4>
+            <ul class="bullets">
+              <li><strong>Extraction:</strong> Beautiful Soup scraper for dynamic match pages.</li>
+              <li><strong>Transform:</strong> Pandas normalization of team and player metrics.</li>
+              <li><strong>Load:</strong> Standardized CSV for downstream tools.</li>
+            </ul>
+            <p class="study-links"><a class="link" href="https://github.com/satishf889/football-match-data-processing" target="_blank" rel="noopener noreferrer">Code on GitHub</a> <a class="link" href="index.html#project-1">See it on the homepage</a></p>
+          </div>
+        </article>
+        <article id="project-2" class="study">
+          <div>
+            <h3 class="display">COVID-19 India Analysis</h3>
+            <p class="study-meta muted">Python, Pandas, Matplotlib</p>
+          </div>
+          <div>
+            <p>An end-to-end analysis from public API to animated bar chart race, with rolling averages and anomaly handling.</p>
+            <h4>How it works</h4>
+            <ul class="bullets">
+              <li>Reliable JSON ingestion from a live API.</li>
+              <li>Pandas processing with rolling averages and anomaly handling.</li>
+              <li>Matplotlib animation for the final visualization.</li>
+            </ul>
+            <p class="study-links"><a class="link" href="https://github.com/satishf889/COVID19-india-analysis" target="_blank" rel="noopener noreferrer">Code on GitHub</a> <a class="link" href="index.html#project-2">See it on the homepage</a></p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contact">
+    <div class="wrap">
+      <h2 class="title">Get in touch</h2>
+      <p class="contact-text">Want to know more about any of these? <a class="link" href="index.html#contact">Send me a message</a>, or read <a class="link" href="resume.html">my resume</a>.</p>
+      <p class="copyright">&copy; <span id="year">2026</span> Satish Fulwani</p>
     </div>
   </footer>
 
-  <button id="scrollTop" class="scroll-top-btn" type="button" aria-label="Scroll to top">
-    <i class="bi bi-arrow-up"></i>
-  </button>
+  <a id="toTop" class="to-top no-print" href="#top" aria-label="Back to top">
+    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 21V4M4.5 11.5 12 4l7.5 7.5"/></svg>
+  </a>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <script src="script.js"></script>
   <!-- Cloudflare Web Analytics -->
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5cc7421ef47d47aaaf0e1d800eb8a2e9"}'></script>

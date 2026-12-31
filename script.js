@@ -1,348 +1,141 @@
-document.addEventListener('DOMContentLoaded', () => {
-  // 1. Dynamic Year
-  const yearEl = document.getElementById('year');
-  if (yearEl) {
-    yearEl.textContent = new Date().getFullYear();
-  }
+// Footer year
+const yearEl = document.getElementById('year');
+if (yearEl) {
+  yearEl.textContent = new Date().getFullYear();
+}
 
-  // 2. Theme Toggle Logic (follows device setting until user picks light/dark)
-  const themeToggleBtn = document.getElementById('themeToggle');
-  const htmlElement = document.documentElement;
-  const themeStorageKey = 'theme';
-  const systemThemeQuery = window.matchMedia('(prefers-color-scheme: light)');
-
-  function getSystemTheme() {
-    return systemThemeQuery.matches ? 'light' : 'dark';
-  }
-
-  function updateThemeToggleIcon(effectiveTheme) {
-    if (!themeToggleBtn) {
-      return;
+// Theme toggle. A small script in each page's <head> applies the saved theme before first paint.
+const root = document.documentElement;
+const themeToggle = document.getElementById('themeToggle');
+if (themeToggle) {
+  const labelToggle = () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    themeToggle.setAttribute('aria-label', `Switch to ${next} mode`);
+  };
+  labelToggle();
+  themeToggle.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try {
+      localStorage.setItem('theme', root.dataset.theme);
+    } catch {
+      // Storage can be blocked. The theme still changes for this visit.
     }
-    const icon = themeToggleBtn.querySelector('i');
-    if (!icon) {
-      return;
-    }
-    icon.className = effectiveTheme === 'light' ? 'bi bi-moon-fill' : 'bi bi-sun';
-  }
+    labelToggle();
+  });
+}
 
-  function applyTheme(effectiveTheme) {
-    htmlElement.setAttribute('data-theme', effectiveTheme);
-    updateThemeToggleIcon(effectiveTheme);
-  }
+// The navigation gets a solid background once the page scrolls, and marks the current section
+const navbar = document.getElementById('navbar');
+if (navbar) {
+  const sectionLinks = [...navbar.querySelectorAll('.nav-links a[href^="#"]')].map((link) => ({
+    link,
+    section: document.querySelector(link.getAttribute('href')),
+  }));
 
-  function setStoredTheme(preference) {
-    localStorage.setItem(themeStorageKey, preference);
-    if (preference === 'system') {
-      applyTheme(getSystemTheme());
-      return;
-    }
-    applyTheme(preference);
-  }
+  const updateNav = () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
 
-  function getStoredThemePreference() {
-    const stored = localStorage.getItem(themeStorageKey);
-    if (stored === 'light' || stored === 'dark' || stored === 'system') {
-      return stored;
-    }
-    return 'system';
-  }
+    const atEnd = window.innerHeight + window.scrollY >= root.scrollHeight - 2;
+    const passed = sectionLinks.filter(({ section }) => section.getBoundingClientRect().top <= window.innerHeight * 0.35);
+    const current = atEnd ? sectionLinks.at(-1) : passed.at(-1);
+    sectionLinks.forEach((item) => {
+      if (item === current) {
+        item.link.setAttribute('aria-current', 'true');
+      } else {
+        item.link.removeAttribute('aria-current');
+      }
+    });
+  };
+  updateNav();
+  window.addEventListener('scroll', updateNav, { passive: true });
+  window.addEventListener('resize', updateNav);
 
-  function resolveEffectiveTheme(preference) {
-    if (preference === 'light' || preference === 'dark') {
-      return preference;
-    }
-    return getSystemTheme();
-  }
-
-  const initialPreference = getStoredThemePreference();
-  applyTheme(resolveEffectiveTheme(initialPreference));
-
-  systemThemeQuery.addEventListener('change', (event) => {
-    if (getStoredThemePreference() === 'system') {
-      applyTheme(event.matches ? 'light' : 'dark');
+  // Menu on phones and tablets
+  const menuToggle = document.getElementById('menuToggle');
+  const setMenu = (open) => {
+    navbar.classList.toggle('menu-open', open);
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.textContent = open ? 'Close' : 'Menu';
+  };
+  menuToggle.addEventListener('click', () => setMenu(!navbar.classList.contains('menu-open')));
+  document.addEventListener('click', (event) => {
+    if (!navbar.contains(event.target) || event.target.closest('.nav-links a')) {
+      setMenu(false);
     }
   });
-
-  if (themeToggleBtn) {
-    const syncThemeToggleLabel = () => {
-      const effective = htmlElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-      themeToggleBtn.setAttribute(
-        'aria-label',
-        effective === 'light' ? 'Switch to dark mode' : 'Switch to light mode'
-      );
-    };
-
-    syncThemeToggleLabel();
-
-    themeToggleBtn.addEventListener('click', () => {
-      const effective = htmlElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-      setStoredTheme(effective === 'light' ? 'dark' : 'light');
-      syncThemeToggleLabel();
-    });
-  }
-
-  // 3. Navbar Scroll state transition & Custom Scrollspy
-  const navbar = document.getElementById('navbar');
-  if (navbar) {
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      
-      if (currentScrollY > 50) {
-        navbar.classList.add('scrolled');
-      } else {
-        navbar.classList.remove('scrolled');
-      }
-    };
-    // Initialize state on load
-    handleScroll();
-    window.addEventListener('scroll', handleScroll);
-
-    // Custom ScrollSpy implementation (resolves offset timing bugs)
-    const scrollTargets = document.querySelectorAll('header[id], section[id]');
-    const navLinks = document.querySelectorAll('#navbar .nav-link');
-
-    const getDocumentTop = (element) => element.getBoundingClientRect().top + window.scrollY;
-
-    const activeNavSpy = () => {
-      let currentActiveId = '';
-      const scrollPosition = window.scrollY + 130; // 130px offset matches fixed navbar + padding
-
-      scrollTargets.forEach((target) => {
-        const targetId = target.getAttribute('id');
-        if (!targetId || targetId === 'about' || targetId === 'tech-stack') {
-          return;
-        }
-        const targetTop = getDocumentTop(target);
-        if (scrollPosition >= targetTop) {
-          if (!currentActiveId) {
-            currentActiveId = targetId;
-          } else {
-            const currentEl = document.getElementById(currentActiveId);
-            const currentTop = currentEl ? getDocumentTop(currentEl) : 0;
-            if (targetTop > currentTop) {
-              currentActiveId = targetId;
-            }
-          }
-        }
-      });
-
-      // Edge case: if scrolled to the very bottom, activate contact
-      if ((window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 20) {
-        currentActiveId = 'contact';
-      }
-
-      if (currentActiveId) {
-        navLinks.forEach(link => {
-          const href = link.getAttribute('href');
-          if (!href || !href.startsWith('#')) {
-            link.classList.remove('active');
-            return;
-          }
-          if (href === `#${currentActiveId}`) {
-            link.classList.add('active');
-          } else {
-            link.classList.remove('active');
-          }
-        });
-      }
-    };
-
-    window.addEventListener('scroll', activeNavSpy);
-    activeNavSpy(); // Initialize on load
-
-    const navMenu = document.getElementById('navMenu');
-    if (navMenu && typeof bootstrap !== 'undefined') {
-      const navCollapse = bootstrap.Collapse.getOrCreateInstance(navMenu, { toggle: false });
-      const mobileNavMedia = window.matchMedia('(max-width: 991.98px)');
-
-      navbar.addEventListener('click', (event) => {
-        if (!mobileNavMedia.matches) {
-          return;
-        }
-        if (event.target.closest('.navbar-toggler, [data-bs-toggle="collapse"]')) {
-          return;
-        }
-        const link = event.target.closest('a');
-        const menuButton = event.target.closest('#navMenu button');
-        if (link || menuButton) {
-          navCollapse.hide();
-        }
-      }, true);
-
-      document.addEventListener('click', (event) => {
-        if (!mobileNavMedia.matches) {
-          return;
-        }
-        if (navbar.contains(event.target)) {
-          return;
-        }
-        navCollapse.hide();
-      });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && navbar.classList.contains('menu-open')) {
+      setMenu(false);
+      menuToggle.focus();
     }
-  }
+  });
+}
 
-  // 4. Scroll Reveal Animations (using Intersection Observer)
-  const revealElements = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window && revealElements.length > 0) {
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('active');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, {
-      // Any visible slice is enough. A 12% threshold never fires on tall
-      // sections (the case-study list is taller than the viewport).
-      threshold: 0,
-      rootMargin: '0px 0px -50px 0px'
+// Back to top appears after the first screen
+const toTop = document.getElementById('toTop');
+if (toTop) {
+  const updateToTop = () => toTop.classList.toggle('is-visible', window.scrollY > window.innerHeight * 0.8);
+  updateToTop();
+  window.addEventListener('scroll', updateToTop, { passive: true });
+  toTop.addEventListener('click', (event) => {
+    event.preventDefault();
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+  });
+}
+
+// Long sections fold on small screens and stay open on larger ones
+const folds = document.querySelectorAll('.fold');
+if (folds.length) {
+  const smallScreen = window.matchMedia('(max-width: 900px)');
+  const syncFolds = () => {
+    folds.forEach((fold) => {
+      fold.open = !smallScreen.matches;
+      fold.querySelector('summary').tabIndex = smallScreen.matches ? 0 : -1;
     });
-
-    revealElements.forEach(el => {
-      revealObserver.observe(el);
-    });
-  } else {
-    // Fallback: immediately activate if observer is not supported
-    revealElements.forEach(el => el.classList.add('active'));
-  }
-
-  // Deep links (case studies) must show immediately. The target sits inside a
-  // .reveal block that starts at opacity 0, so hash navigation otherwise lands
-  // on a blank page. Activate ancestors, then align under the fixed nav.
-  const scrollToHashTarget = () => {
-    const id = decodeURIComponent(location.hash.replace(/^#/, ''));
-    if (!id) return;
-    const target = document.getElementById(id);
-    if (!target) return;
-
-    let node = target;
-    while (node) {
-      if (node.classList && node.classList.contains('reveal')) {
-        node.classList.add('active');
-      }
-      node = node.parentElement;
-    }
-
-    target.scrollIntoView();
   };
+  syncFolds();
+  smallScreen.addEventListener('change', syncFolds);
 
-  scrollToHashTarget();
-  window.addEventListener('hashchange', scrollToHashTarget);
+  // A link to a folded section opens it
+  const openLinkedFold = () => {
+    const fold = location.hash && document.getElementById(location.hash.slice(1))?.querySelector(':scope > .wrap > .fold');
+    if (fold) {
+      fold.open = true;
+    }
+  };
+  openLinkedFold();
+  window.addEventListener('hashchange', openLinkedFold);
+}
 
-  // 4b. Scroll-to-top button
-  const scrollTopBtn = document.getElementById('scrollTop');
-  if (scrollTopBtn) {
-    const toggleScrollTop = () => {
-      scrollTopBtn.classList.toggle('is-visible', window.scrollY > 400);
-    };
-    toggleScrollTop();
-    window.addEventListener('scroll', toggleScrollTop, { passive: true });
-    scrollTopBtn.addEventListener('click', () => {
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
-    });
-  }
+// Contact form
+const contactForm = document.querySelector('.contact-form');
+if (contactForm) {
+  const button = contactForm.querySelector('button[type="submit"]');
+  const status = contactForm.querySelector('.form-status');
 
-  // 5. Case study modal
-  const caseStudyModalEl = document.getElementById('caseStudyModal');
-  const caseStudyModalBody = document.getElementById('caseStudyModalBody');
-  const caseStudyModalLabel = document.getElementById('caseStudyModalLabel');
-  let caseStudyModal;
-  let lastCaseStudyTrigger = null;
+  contactForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    button.disabled = true;
+    button.textContent = 'Sending…';
+    status.textContent = '';
 
-  if (caseStudyModalEl && typeof bootstrap !== 'undefined') {
-    caseStudyModal = new bootstrap.Modal(caseStudyModalEl);
-
-    document.querySelectorAll('.case-study-open').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const studyId = btn.getAttribute('data-study');
-        const template = document.getElementById(`case-study-${studyId}`);
-        if (!template || !caseStudyModalBody) {
-          return;
-        }
-
-        lastCaseStudyTrigger = btn;
-        caseStudyModalBody.innerHTML = '';
-        caseStudyModalBody.appendChild(template.content.cloneNode(true));
-
-        const titleEl = caseStudyModalBody.querySelector('.blog-title');
-        if (titleEl && caseStudyModalLabel) {
-          caseStudyModalLabel.textContent = titleEl.textContent.trim();
-        }
-
-        caseStudyModal.show();
+    try {
+      const response = await fetch(contactForm.action, {
+        method: 'POST',
+        body: new FormData(contactForm),
+        headers: { Accept: 'application/json' },
       });
-    });
-
-    caseStudyModalEl.addEventListener('hidden.bs.modal', () => {
-      if (caseStudyModalBody) {
-        caseStudyModalBody.innerHTML = '';
+      if (!response.ok) {
+        throw new Error(`Form service returned ${response.status}`);
       }
-      if (lastCaseStudyTrigger) {
-        lastCaseStudyTrigger.focus();
-        lastCaseStudyTrigger = null;
-      }
-    });
-  }
-
-  // 7. Contact Form AJAX Submission
-  const contactForm = document.querySelector('.contact-form');
-  if (contactForm) {
-    contactForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      
-      const submitBtn = contactForm.querySelector('button[type="submit"]');
-      const originalBtnText = submitBtn.innerHTML;
-      
-      // Update button state to sending
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Sending...';
-      
-      try {
-        const formData = new FormData(contactForm);
-        const response = await fetch(contactForm.action, {
-          method: 'POST',
-          body: formData,
-          headers: {
-            'Accept': 'application/json'
-          }
-        });
-        
-        if (response.ok) {
-          // Clear inputs
-          contactForm.reset();
-          
-          // Show success state
-          submitBtn.classList.remove('btn-premium');
-          submitBtn.classList.add('btn-success');
-          submitBtn.innerHTML = '<i class="bi bi-check-circle-fill me-2"></i>Message Sent!';
-          
-          // Clear states and redirect/scroll back up to home after delay
-          setTimeout(() => {
-            submitBtn.disabled = false;
-            submitBtn.classList.remove('btn-success');
-            submitBtn.classList.add('btn-premium');
-            submitBtn.innerHTML = originalBtnText;
-            
-            // Redirect / scroll to top
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }, 2000);
-        } else {
-          throw new Error('Form submission failed');
-        }
-      } catch (error) {
-        submitBtn.classList.remove('btn-premium');
-        submitBtn.classList.add('btn-danger');
-        submitBtn.innerHTML = '<i class="bi bi-exclamation-triangle-fill me-2"></i>Failed to send';
-        
-        setTimeout(() => {
-          submitBtn.disabled = false;
-          submitBtn.classList.remove('btn-danger');
-          submitBtn.classList.add('btn-premium');
-          submitBtn.innerHTML = originalBtnText;
-        }, 3000);
-      }
-    });
-  }
-});
+      contactForm.reset();
+      status.textContent = 'Message sent. Thank you.';
+    } catch {
+      status.textContent = 'Your message was not sent. Check your connection and try again, or message me on LinkedIn.';
+    } finally {
+      button.disabled = false;
+      button.textContent = 'Send message';
+    }
+  });
+}
